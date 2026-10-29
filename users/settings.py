@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ENV VARS FILE
 
 env = environ.Env() 
-ENV = os.getenv("ENV", "docker")
+ENV = os.getenv("ENV", "dev")
 if os.path.exists(os.path.join(BASE_DIR, f".env.{ENV}")):
     environ.Env.read_env(os.path.join(BASE_DIR, f".env.{ENV}"))
 
@@ -16,6 +16,7 @@ if os.path.exists(os.path.join(BASE_DIR, f".env.{ENV}")):
 
 # JWT KEYS
 
+SECRET_KEY = env("SECRET_KEY", default="django-insecure-dev-only-change-me")
 JWT_PRIVATE_KEY_PATH = env("JWT_PRIVATE_KEY_PATH")
 JWT_PUBLIC_KEY_PATH = env("JWT_PUBLIC_KEY_PATH")
 
@@ -51,6 +52,7 @@ INSTALLED_APPS = [
     'rest_framework',
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
+    "rest_framework.authtoken",
     'dj_rest_auth',
     'django.contrib.sites',
     'allauth',
@@ -109,24 +111,24 @@ DATABASES = {
 
 # REDIS CACHE
 
-CACHES = {
-    "default": {
-        "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://redis-svc:6379/2",
-        "OPTIONS": {
-            "COMPRESSOR": "django_redis.compressors.gzip.GzipCompressor",
-            "CLIENT_CLASS": "django_redis.client.DefaultClient",
-        }
-    }
-}
+# CACHES = {
+#     "default": {
+#         "BACKEND": "django_redis.cache.RedisCache",
+#         "LOCATION": "redis://redis-svc:6379/2",
+#         "OPTIONS": {
+#             "COMPRESSOR": "django_redis.compressors.gzip.GzipCompressor",
+#             "CLIENT_CLASS": "django_redis.client.DefaultClient",
+#         }
+#     }
+# }
 
 
-# CELERY
+# # CELERY
 
-CELERY_BROKER_URL = "redis://redis-svc:6379/0"
-CELERY_ACCEPT_CONTENT = ["json"]
-CELERY_TASK_SERIALIZER = "json"
-CELERY_RESULT_BACKEND = "redis://redis-svc:6379/1"
+# CELERY_BROKER_URL = "redis://redis-svc:6379/0"
+# CELERY_ACCEPT_CONTENT = ["json"]
+# CELERY_TASK_SERIALIZER = "json"
+# CELERY_RESULT_BACKEND = "redis://redis-svc:6379/1"
 
 
 #custom user model
@@ -197,15 +199,15 @@ REST_AUTH = {
 }
 
 
-# EMAIL_BACKEND                       = 'django.core.mail.backends.console.EmailBackend'
-# ACCOUNT_AUTHENTICATION_METHOD       = 'email'  
-# ACCOUNT_EMAIL_REQUIRED              = True           
-# ACCOUNT_UNIQUE_EMAIL                = True
-# SITE_ID                             = 2
+EMAIL_BACKEND                       = 'django.core.mail.backends.console.EmailBackend'
+ACCOUNT_AUTHENTICATION_METHOD       = 'email'  
+ACCOUNT_EMAIL_REQUIRED              = True           
+ACCOUNT_UNIQUE_EMAIL                = True
+SITE_ID                             = 1
 # ACCOUNT_EMAIL_VERIFICATION          = "mandatory"
-# ACCOUNT_USERNAME_REQUIRED           = False
+ACCOUNT_USERNAME_REQUIRED           = False
 
-# # EMAIL
+# EMAIL
 
 # EMAIL_BACKEND                       = "django.core.mail.backends.smtp.EmailBackend"
 # EMAIL_HOST                          = "smtp.gmail.com"

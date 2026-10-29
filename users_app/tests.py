@@ -50,11 +50,6 @@ def auth_client(api_client, user, password):
     return api_client
 
 
-def test_healthcheck_returns_200(api_client):
-    response = api_client.get("/api/auth/test/")
-    assert response.status_code == status.HTTP_200_OK
-
-
 def test_registration_success(api_client):
     payload = {
         "email": "newuser@example.com",

@@ -22,3 +22,5 @@ django-environ==0.13.0
 pytest-django
 django-prometheus
 django-redis
+
+cryptography>=43.0
