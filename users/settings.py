@@ -156,8 +156,8 @@ SIMPLE_JWT = {
     "SIGNING_KEY": JWT_PRIVATE_KEY,
     "VERIFYING_KEY": JWT_PUBLIC_KEY,
 
-    # "ISSUER": "https://auth.example.com",
-    # "AUDIENCE": "autodeployers",
+    "ISSUER": "auth-service",
+    "AUDIENCE": "infraops",
 }
 
 #CORS
