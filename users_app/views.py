@@ -1,10 +1,10 @@
-from django.shortcuts import render
 # from .serializers import Sign_UpSerializer , UserInfo , JoinRoom
-from rest_framework.decorators import api_view , permission_classes
 from django.views.decorators.cache import cache_page
-from rest_framework.permissions import AllowAny , IsAuthenticated
-from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
 from .models import user
 from .serializers import Profile
 
@@ -15,9 +15,9 @@ from .serializers import Profile
 def GetProfile(request , pk):
 
     try:
-        user = user.objects.get(pk = pk)
+        user_obj = user.objects.get(pk = pk)
     except user.DoesNotExist:
         return Response({"message" : "this user doesn't exist"} , status=status.HTTP_404_NOT_FOUND)
     
-    serializer = Profile(user)
+    serializer = Profile(user_obj)
     return Response(serializer.data)

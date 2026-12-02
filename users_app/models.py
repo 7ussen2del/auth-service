@@ -1,7 +1,5 @@
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.db import models
-from django.contrib.auth.models import  AbstractBaseUser , BaseUserManager
-from django.db import transaction
-from django.utils import timezone
 from django_prometheus.models import ExportModelOperationsMixin
 
 
@@ -57,7 +55,7 @@ class user(ExportModelOperationsMixin('user'), AbstractBaseUser):
     objects                  = UserManager()
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username']
+    REQUIRED_FIELDS = ['username'] # noqa: RUF012
 
     def __str__(self):
         return self.username

@@ -1,8 +1,9 @@
-import pytest
 from unittest.mock import patch
-from django.contrib.auth import get_user_model
-from rest_framework.test import APIClient
+
+import pytest
 from rest_framework import status
+from rest_framework.test import APIClient
+
 from .models import account
 
 User = account

@@ -1,7 +1,8 @@
 import os
-import environ
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
+
+import environ
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -192,7 +193,6 @@ CORS_ALLOW_HEADERS = [
 # AUTH
 
 REST_AUTH = {
-    'USER_DETAILS_SERIALIZER': 'Users.serializers.UserInfo',
     'USE_JWT': True,
     'JWT_AUTH_COOKIE': 'jwt-auth',
     'USER_DETAILS_SERIALIZER': 'users_app.serializers.CustomUserDetailsSerializer',
