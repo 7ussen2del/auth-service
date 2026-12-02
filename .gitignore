@@ -164,3 +164,5 @@ __marimo__/
 # omar
 secrets
 .env.dev
+*.pem
+*.key
