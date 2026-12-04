@@ -30,7 +30,6 @@ jobs:
     uses: 7ussen2del/GitOps-Deploy/.github/workflows/ci-template.yml@main
     with:
       service_name: "auth-service"
-      registry: "ecr" 
       image_repo: "auth-service" 
       aws_region: "us-east-1"
     secrets: inherit
