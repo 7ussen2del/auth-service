@@ -30,7 +30,7 @@ JWT_PUBLIC_KEY = read_key(JWT_PUBLIC_KEY_PATH)
 
 
 
-DEBUG = env("DEBUG")
+DEBUG = env.bool("DEBUG", default=False)
 ALLOWED_HOSTS = ['*']
 
 
