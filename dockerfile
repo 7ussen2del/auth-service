@@ -2,7 +2,7 @@ FROM python:3.11.15-alpine3.22
 
 WORKDIR /app
 
-RUN apk update && apk upgrade --no-cache
+RUN apk upgrade --no-cache --available
 
 COPY requirements.txt .
 
