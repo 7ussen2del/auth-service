@@ -2,10 +2,9 @@ name: Auth Service CI
 
 on:
   push:
-    branches: [ develop ]
+    branches: [ develop, main ]
   pull_request:
     branches: [ main ]
-
 permissions:
   contents: read
   id-token: write
