@@ -2,7 +2,7 @@ name: Auth Service CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ develop ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
